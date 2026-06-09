@@ -1,0 +1,34 @@
+services:
+  etl:
+    build: .
+    image: lab4-etl:latest
+    container_name: lab4-etl
+    volumes:
+      - .:/app
+    command: python etl_pipeline.py
+
+  lab:
+    image: lab4-etl:latest
+    container_name: lab4-lab-tasks
+    volumes:
+      - .:/app
+    command: python run_lab_tasks.py
+
+  shell:
+    image: lab4-etl:latest
+    container_name: lab4-shell
+    volumes:
+      - .:/app
+    entrypoint: /bin/bash
+    stdin_open: true
+    tty: true
+
+  db-viewer:
+    image: coleifer/sqlite-web
+    container_name: lab4-db-viewer
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./financial_data.db:/data/financial_data.db:ro
+    command: sqlite_web -H 0.0.0.0 -x /data/financial_data.db
+    restart: unless-stopped

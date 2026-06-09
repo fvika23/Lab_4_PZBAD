@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Runtime outputs
+*.db
+*.log
+lab_results.txt
+
+# IDE / OS
+.vscode/
+.cursor/
+.DS_Store
+Thumbs.db
